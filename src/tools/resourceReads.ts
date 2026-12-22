@@ -37,8 +37,8 @@ async function getCampaign(args: z.infer<typeof GetCampaignSchema>) {
       campaign.advertising_channel_type,
       campaign.bidding_strategy_type,
       campaign.campaign_budget,
-      campaign.start_date,
-      campaign.end_date
+      campaign.start_date_time,
+      campaign.end_date_time
     FROM campaign
     WHERE campaign.resource_name = '${escaped}'
     LIMIT 1`,

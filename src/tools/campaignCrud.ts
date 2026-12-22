@@ -81,8 +81,8 @@ async function listCampaigns(args: z.infer<typeof ListCampaignsSchema>) {
       campaign.advertising_channel_type,
       campaign.bidding_strategy_type,
       campaign.campaign_budget,
-      campaign.start_date,
-      campaign.end_date
+      campaign.start_date_time,
+      campaign.end_date_time
     FROM campaign
     ${where}
     ORDER BY campaign.id DESC
@@ -123,9 +123,9 @@ async function createCampaign(args: z.infer<typeof CreateCampaignSchema>) {
         },
     };
     if (args.startDate)
-        create.start_date = args.startDate;
+        create.start_date_time = `${args.startDate} 00:00:00`;
     if (args.endDate)
-        create.end_date = args.endDate;
+        create.end_date_time = `${args.endDate} 23:59:59`;
     if (args.biddingStrategy === "MAXIMIZE_CONVERSIONS") {
         create.maximize_conversions = {};
     }
@@ -159,12 +159,12 @@ async function updateCampaignSettings(args: z.infer<typeof UpdateCampaignSetting
         paths.push("status");
     }
     if (args.startDate) {
-        update.start_date = args.startDate;
-        paths.push("start_date");
+        update.start_date_time = `${args.startDate} 00:00:00`;
+        paths.push("start_date_time");
     }
     if (args.endDate) {
-        update.end_date = args.endDate;
-        paths.push("end_date");
+        update.end_date_time = `${args.endDate} 23:59:59`;
+        paths.push("end_date_time");
     }
     if (paths.length === 0) {
         throw new Error("At least one field is required for update_campaign_settings.");

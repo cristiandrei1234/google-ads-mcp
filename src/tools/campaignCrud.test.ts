@@ -81,15 +81,15 @@ describe("campaignCrud tools", () => {
       await call("create_campaign", { customerId: "1", name: "C", budgetId: "9", biddingStrategy, startDate: "2026-01-01", endDate: "2026-02-01" });
       const create = (runMutation as any).mock.calls[0][1][0].campaign_operation.create;
       expect(create).toHaveProperty(key);
-      expect(create.start_date).toBe("2026-01-01");
+      expect(create.start_date_time).toBe("2026-01-01 00:00:00");
     }
   });
 
   it("create_campaign omits start/end dates when not provided", async () => {
     await call("create_campaign", { customerId: "1", name: "C", budgetId: "9" });
     const create = (runMutation as any).mock.calls[0][1][0].campaign_operation.create;
-    expect(create).not.toHaveProperty("start_date");
-    expect(create).not.toHaveProperty("end_date");
+    expect(create).not.toHaveProperty("start_date_time");
+    expect(create).not.toHaveProperty("end_date_time");
   });
 
   it("update_campaign_settings covers all fields and the empty-mask error", async () => {
@@ -97,8 +97,8 @@ describe("campaignCrud tools", () => {
     expect((runMutation as any).mock.calls[0][1][0].campaign_operation.update_mask.paths).toEqual([
       "name",
       "status",
-      "start_date",
-      "end_date",
+      "start_date_time",
+      "end_date_time",
     ]);
     const res = await call("update_campaign_settings", { customerId: "1", campaignId: "7" });
     expect(res.isError).toBe(true);
